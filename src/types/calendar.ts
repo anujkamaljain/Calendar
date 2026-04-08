@@ -4,6 +4,11 @@ export interface CalendarDay {
   isToday: boolean;
   isWeekend: boolean;
   dayOfMonth: number;
+  holiday: HolidayInfo | null;
+}
+
+export interface HolidayInfo {
+  name: string;
 }
 
 export interface DateRange {

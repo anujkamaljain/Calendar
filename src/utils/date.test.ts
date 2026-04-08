@@ -25,6 +25,15 @@ describe("date utils", () => {
     expect(currentMonthDays).toHaveLength(29);
   });
 
+  it("adds holiday metadata for configured dates", () => {
+    const days = generateCalendarDays(2026, 0);
+    const newYearsDay = days.find(
+      (day) => day.isCurrentMonth && day.dayOfMonth === 1
+    );
+
+    expect(newYearsDay?.holiday?.name).toBe("New Year's Day");
+  });
+
   it("maps sunday to monday-first index", () => {
     const sundayIndex = getFirstDayOfWeek(2025, 5);
     expect(sundayIndex).toBe(6);

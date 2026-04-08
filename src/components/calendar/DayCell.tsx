@@ -30,6 +30,8 @@ export default function DayCell({
     return <div className="h-10 md:h-11" aria-hidden />;
   }
 
+  const holidayName = day.holiday?.name?.trim() ?? "";
+  const hasHoliday = holidayName.length > 0;
   const isEndpoint = isRangeStart || isRangeEnd;
   const showStartBand = isRangeStart && !isRangeEnd && hasRange;
   const showEndBand = isRangeEnd && !isRangeStart && hasRange;
@@ -50,8 +52,13 @@ export default function DayCell({
         day.isWeekend && !isEndpoint && "text-blue-500",
         day.isToday && !isEndpoint && "font-bold"
       )}
-      aria-label={`${day.dayOfMonth}`}
+      aria-label={
+        hasHoliday
+          ? `${day.dayOfMonth}, Holiday: ${holidayName}`
+          : `${day.dayOfMonth}`
+      }
       aria-pressed={isEndpoint}
+      title={hasHoliday ? holidayName : undefined}
     >
       {showStartBand && (
         <span
@@ -97,6 +104,14 @@ export default function DayCell({
       >
         {day.dayOfMonth}
       </span>
+
+      {hasHoliday && (
+        <span
+          className="absolute top-1.5 right-1.5 z-20 w-1.5 h-1.5 rounded-full ring-1 ring-white/80"
+          style={{ backgroundColor: isEndpoint ? "#ffffff" : accent }}
+          aria-hidden
+        />
+      )}
     </button>
   );
 }

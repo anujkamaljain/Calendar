@@ -1,4 +1,5 @@
 import type { CalendarDay } from "@/types/calendar";
+import { getHolidayForDate } from "@/lib/holidays";
 
 const MONTH_LABELS = [
   "January",
@@ -74,6 +75,7 @@ function buildDay(
     isToday: isSameDay(date, today),
     isWeekend: checkWeekend(date),
     dayOfMonth: date.getDate(),
+    holiday: getHolidayForDate(date),
   };
 }
 
